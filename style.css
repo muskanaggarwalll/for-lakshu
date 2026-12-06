@@ -175,3 +175,5 @@ main{overflow-x:clip}
 .screen{overflow-x:clip}
 .gift-stage .sticker{right:-50px}
 @media (max-width:420px){.paper::before{left:-8px}.paper::after{right:-8px}.polaroid::before,.video-card::before{left:-10px}.polaroid::after,.video-card::after{right:-10px}.gift-stage .sticker{right:-30px}.teddy-wrap .sticker{left:70%}}
+
+.polaroid.is-video{cursor:default}.polaroid.is-video video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--blush)}

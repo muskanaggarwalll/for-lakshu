@@ -81,29 +81,41 @@
 
   /* ---- Gallery: only photos that load are shown (no broken icons) ---- */
   const gallery = $('#gallery'), lb = $('#lightbox');
-  function addPhoto(m, i, src) {
-    const fig = document.createElement('figure'), img = new Image(), cap = document.createElement('figcaption');
-    fig.className = 'polaroid';
+  function addMedia(m, i, src, isVideo) {
+    const fig = document.createElement('figure'), cap = document.createElement('figcaption');
+    fig.className = 'polaroid' + (isVideo ? ' is-video' : '');
     fig.style.setProperty('--r', [-4, 3, -2, 4, -3, 2][i % 6] + 'deg');
-    fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Enlarge photo: ' + m.caption);
-    img.src = src; img.alt = m.alt; img.loading = 'lazy';
     cap.textContent = m.caption;
+    if (isVideo) {
+      const v = document.createElement('video');
+      Object.assign(v, { src, controls: true, preload: 'metadata' }); v.playsInline = true;
+      v.setAttribute('aria-label', m.caption);
+      fig.append(v, cap);
+      return fig;
+    }
+    const img = new Image();
+    img.src = src; img.alt = m.alt; img.loading = 'lazy';
+    fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Enlarge photo: ' + m.caption);
     fig.append(img, cap);
     const open = () => { $('#lbImg').src = src; $('#lbImg').alt = m.alt; $('#lbCap').textContent = m.caption; lb.showModal(); };
     fig.addEventListener('click', open);
     fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     return fig;
   }
+  /* For memoryN: a video (memoryN.mp4) wins over a photo (memoryN.jpg) if both exist. */
   const slots = MEMORIES.map(() => null);
   MEMORIES.forEach((m, i) => {
-    const tryLoad = ([src, ...rest]) => {
-      if (!src) return;
-      const probe = new Image();
-      probe.onload = () => { slots[i] = addPhoto(m, i, src); gallery.replaceChildren(...slots.filter(Boolean)); };
-      probe.onerror = () => tryLoad(rest);
+    const base = m.file.replace(/\.jpg$/i, '');
+    const tries = [['video', base + '.mp4'], ['video', 'photos/' + base + '.mp4'], ['image', 'photos/' + m.file], ['image', m.file]];
+    const next = () => {
+      const t = tries.shift(); if (!t) return;
+      const [kind, src] = t, done = () => { slots[i] = addMedia(m, i, src, kind === 'video'); gallery.replaceChildren(...slots.filter(Boolean)); };
+      const probe = kind === 'video' ? document.createElement('video') : new Image();
+      if (kind === 'video') { probe.preload = 'metadata'; probe.onloadedmetadata = done; } else probe.onload = done;
+      probe.onerror = next;
       probe.src = src;
     };
-    tryLoad(['photos/' + m.file, m.file]);
+    next();
   });
   $('#lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
