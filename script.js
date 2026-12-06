@@ -115,55 +115,43 @@
   $('#lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
-  
-/* ---- Two video memories ---- */
-const VIDEOS = [
-  { file: 'video1.mp4', caption: 'A little moment with you ♡' },
-  { file: 'video2.mp4', caption: 'Another memory I love 💗' }
-];
-
-const videosEl = $('#videos');
-
-VIDEOS.forEach((v, i) => {
-  const fig = document.createElement('figure');
-  const vid = document.createElement('video');
-  const cap = document.createElement('figcaption');
-
-  fig.className = 'video-card';
-  fig.hidden = true;
-  fig.style.setProperty('--r', (i ? -1.2 : 1.2) + 'deg');
-
-  Object.assign(vid, {
-    controls: true,
-    preload: 'metadata'
+  /* ---- Gift tree: each gift appears only if its video file exists ---- */
+  const GIFTS = [
+    { btn: '#gift1', file: 'video1.mp4', caption: 'A little something for you ♡' },
+    { btn: '#gift2', file: 'video2.mp4', caption: 'One more for you ♡' }
+  ];
+  const vd = $('#vidDialog'), vp = $('#vidPlayer'), toTree = $('#toTree'), treeNote = $('#treeNote'), tapSign = $('#tapSign');
+  let found = 0, opened = 0;
+  GIFTS.forEach(g => {
+    const btn = $(g.btn), probe = document.createElement('video'), list = [g.file, 'photos/' + g.file];
+    probe.preload = 'metadata';
+    (function next() {
+      const src = list.shift(); if (!src) return;
+      probe.onloadedmetadata = () => { g.src = src; btn.hidden = false; found++; toTree.hidden = false; };
+      probe.onerror = next;
+      probe.src = src;
+    })();
+    btn.addEventListener('click', () => {
+      if (!btn.classList.contains('opened')) opened++;
+      btn.classList.add('opened'); $('.tag', btn).textContent = 'opened ♡';
+      tapSign.classList.add('gone'); burst(btn, 16);
+      setTimeout(() => { vp.src = g.src; $('#vidCap').textContent = g.caption; vd.showModal(); vp.play().catch(() => {}); }, reduced ? 0 : 450);
+    });
   });
-
-  vid.playsInline = true;
-  vid.setAttribute('aria-label', v.caption);
-
-  cap.className = 'hand';
-  cap.textContent = v.caption;
-
-  fig.append(vid, cap);
-  videosEl.appendChild(fig);
-
-  const paths = [v.file, 'photos/' + v.file];
-
-  function tryNext() {
-    const src = paths.shift();
-    if (!src) return;
-
-    vid.onloadedmetadata = () => {
-      fig.hidden = false;
-    };
-
-    vid.onerror = tryNext;
-    vid.src = src;
+  const closeVid = () => { vp.pause(); vd.close(); };
+  $('#vidClose').addEventListener('click', closeVid);
+  vd.addEventListener('click', e => { if (e.target === vd) closeVid(); });
+  vd.addEventListener('close', () => { vp.pause(); if (found && opened >= found) treeNote.hidden = false; });
+  /* gentle snowfall on the tree screen */
+  if (!reduced) {
+    const snow = $('#snowfall');
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('i'), sz = 4 + Math.random() * 6;
+      f.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;animation-duration:${8 + Math.random() * 8}s;animation-delay:${-Math.random() * 12}s`;
+      snow.appendChild(f);
+    }
   }
-
-  tryNext();
-});
-
+  /* __DEMO_HOOK__ */
 
   /* ---- Promises stagger ---- */
   $$('.promises li').forEach((li, i) => li.style.setProperty('--i', i));

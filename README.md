@@ -9,3 +9,9 @@ Update files: `index.html`, `style.css`, `script.js`. Photos are NOT in this zip
 
 ## Photos
 `memory1.jpg` ... `memory6.jpg` can sit in the main folder (as now) or in a `photos/` folder; the site checks both. Delete a photo to hide its Polaroid. Captions: `MEMORIES` list at the top of `script.js`.
+
+## Gift-tree video page (new)
+After "WAITTTT, REALLY?!" a button "One more surprise 🎄" opens a Christmas tree with gifts. Tap a gift to play a video.
+Upload your videos to the repo as `video1.mp4` (first gift) and `video2.mp4` (second gift). Each must be MP4 (H.264), under 25 MB.
+Only gifts whose video exists appear. With no videos, the surprise button stays hidden.
+Captions: `GIFTS` list in `script.js`.

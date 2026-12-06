@@ -111,7 +111,7 @@
     <div class="center wide">
       <h2 id="t4">Some moments I never want to forget</h2>
       <p class="lead">A few little memories that make me smile.</p>
-      <div class="gallery"><div id="gallery"></div><div id="videos"></div></div>
+      <div class="gallery" id="gallery"></div>
       <button class="btn" data-next="s5">On to my promises →</button>
     </div>
   </section>
@@ -235,6 +235,7 @@
         <p>Thank you for giving your Mushy another chance. I promise I'll make an effort to show you how much you mean to me.</p>
         <p>I love you, Lakshu. Always your Mushy. ♡</p>
       </div>
+      <button class="btn" id="toTree" data-next="s14" hidden>One more surprise 🎄</button>
     </div>
   </section>
 
@@ -251,7 +252,41 @@
       <p class="hand sign-off">Always yours,<br>Mushy ♡</p>
     </div>
   </section>
+<section class="screen" id="s14" data-theme="dusk" aria-labelledby="t14">
+    <div id="snowfall" aria-hidden="true"></div>
+    <div class="center">
+      <h2 id="t14">Look what's under the tree... 🎁</h2>
+      <p class="lead">Tap a gift, Lakshu. They're just for you ♡</p>
+      <div class="scene">
+        <div class="snow"></div>
+        <svg class="tree" viewBox="0 0 300 340" role="img" aria-label="A little Christmas tree with lights and ornaments">
+          <rect x="130" y="292" width="40" height="40" rx="5" fill="#8A5A44"/>
+          <path d="M150 150C170 190 250 250 262 298Q150 318 38 298C50 250 130 190 150 150Z" fill="#5F9272" stroke="#4A7A5C" stroke-width="2"/>
+          <path d="M150 90C168 128 232 176 244 216Q150 234 56 216C68 176 132 128 150 90Z" fill="#6FA583" stroke="#4A7A5C" stroke-width="2"/>
+          <path d="M150 38C166 70 212 108 222 142Q150 158 78 142C88 108 134 70 150 38Z" fill="#82B795" stroke="#4A7A5C" stroke-width="2"/>
+          <g fill="none" stroke="#FFF8F0" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9">
+            <path d="M96 138Q150 160 204 138"/><path d="M70 202Q150 234 230 202"/><path d="M52 272Q150 302 248 272"/>
+          </g>
+          <g fill="#FFE9A8"><circle class="lt" cx="120" cy="150" r="3"/><circle class="lt l2" cx="150" cy="157" r="3"/><circle class="lt l3" cx="182" cy="150" r="3"/><circle class="lt l3" cx="100" cy="216" r="3"/><circle class="lt" cx="150" cy="226" r="3"/><circle class="lt l2" cx="202" cy="216" r="3"/><circle class="lt l2" cx="82" cy="284" r="3"/><circle class="lt l3" cx="150" cy="294" r="3"/><circle class="lt" cx="218" cy="284" r="3"/></g>
+          <circle cx="132" cy="120" r="6" fill="#B8485E"/><circle cx="170" cy="124" r="6" fill="#F6B79F"/>
+          <circle cx="112" cy="188" r="7" fill="#D3CAF3"/><circle cx="190" cy="186" r="7" fill="#B8485E"/><circle cx="150" cy="198" r="7" fill="#F6B79F"/>
+          <circle cx="92" cy="258" r="7" fill="#F7C6D3"/><circle cx="208" cy="258" r="7" fill="#D3CAF3"/><circle cx="150" cy="262" r="7" fill="#B8485E"/><circle cx="120" cy="246" r="6" fill="#F6B79F"/><circle cx="180" cy="248" r="6" fill="#F7C6D3"/>
+          <polygon points="150,8 157,25 175,25 161,36 166,53 150,43 134,53 139,36 125,25 143,25" fill="#FFD58A" stroke="#E0A24F" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div class="gifts">
+          <button class="xgift g-a" id="gift1" hidden aria-label="Open the first gift"><span class="xlid"><i class="xbow"></i></span><span class="xbox"></span><span class="tag">open me</span></button>
+          <button class="xgift g-b" id="gift2" hidden aria-label="Open the second gift"><span class="xlid"><i class="xbow"></i></span><span class="xbox"></span><span class="tag">me too</span></button>
+        </div>
+      </div>
+      <div class="tap-sign" id="tapSign" aria-hidden="true">
+        <svg viewBox="0 0 40 52"><path d="M20 50C20 34 20 22 20 8M8 20L20 6l12 14" fill="none" stroke="#6E2A3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sticker">tap a gift ♡</span>
+      </div>
+      <p class="hand sign-off" id="treeNote" hidden>I love you, Lakshu.<br>Always your Mushy ♡</p>
+    </div>
+  </section>
 </main>
+<dialog id="vidDialog" aria-label="A video for you"><button class="btn ghost close" id="vidClose">Close</button><video id="vidPlayer" controls playsinline></video><p class="hand" id="vidCap"></p></dialog>
 <dialog id="lightbox" aria-label="Photo viewer"><button class="btn ghost close" id="lbClose">Close</button><img id="lbImg" alt=""><p class="hand" id="lbCap"></p></dialog>
 <script src="script.js"></script>
 </body>
