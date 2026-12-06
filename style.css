@@ -300,3 +300,10 @@ main{overflow-x:clip}
 @keyframes ringpulse{0%{box-shadow:3px 4px 0 var(--rose),0 0 0 0 rgba(184,72,94,.55)}100%{box-shadow:3px 4px 0 var(--rose),0 0 0 16px rgba(184,72,94,0)}}
 @media (prefers-reduced-motion:reduce){.btn.nudge,.hint svg{animation:none}}
 @media (max-width:420px){.teddy-wrap .sticker{left:60%;font-size:1.1rem}}
+
+/* ---- sound button ---- */
+.sound-btn{position:fixed;right:14px;bottom:42px;z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid var(--wine);background:var(--cream);color:var(--wine);display:grid;place-items:center;cursor:pointer;box-shadow:3px 4px 0 rgba(110,42,60,.25);transition:transform .2s}
+.sound-btn:hover{transform:scale(1.07)}
+.sound-btn:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.sound-btn svg{width:24px;height:24px}
+.sound-btn .x{display:none}.sound-btn.off .x{display:block}.sound-btn.off .w1{display:none}.sound-btn.off{background:var(--blush)}

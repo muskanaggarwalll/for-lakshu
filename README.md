@@ -30,3 +30,8 @@ Clicking "Yes, my Mushy ♡" shows the YAY line and a button "There's more for y
 
 ## Hint for the other answer
 After "Yes, my Mushy ♡" is clicked, a "psst, peek here too ♡" sticker with an arrow and a soft pulse points at "I need a little time", so he can also see that path.
+
+## Sound (new)
+- Soft sound effects are built in (no files needed): taps, envelope, gifts, hug, ring box, list ticks, finale.
+- Optional background music: upload an MP3 named `music.mp3` (under ~5 MB, royalty-free recommended). If it's missing, only the effects play.
+- A round speaker button (bottom-right) mutes/unmutes everything; the choice is remembered. Music pauses while a gift video plays.

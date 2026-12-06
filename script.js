@@ -10,6 +10,57 @@
     { file: 'memory1.jpg', caption: 'One of my favourite memories.', alt: 'Mushy and Lakshu together' }
   ];
 
+
+  /* ---- Sound: soft synthesized effects + optional background music (music.mp3). One button mutes everything. ---- */
+  let soundOn = true;
+  try { soundOn = localStorage.getItem('lakshu-sound') !== 'off'; } catch (e) { /* ignore */ }
+  const bgm = $('#bgm'), soundBtn = $('#soundBtn');
+  let ac = null, started = false, ducked = false, musicReady = false;
+  const audioCtx = () => {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
+    if (ac && ac.state === 'suspended') ac.resume();
+    return ac;
+  };
+  function tone(freq, at, dur, type, vol) {
+    const a = audioCtx(); if (!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + at;
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .1, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  const sfx = {
+    pop: () => { tone(660, 0, .12, 'sine', .09); tone(880, .05, .12, 'sine', .07); },
+    step: n => tone(440 + n * 120, 0, .25, 'sine', .1),
+    tick: () => { tone(784, 0, .1, 'sine', .09); tone(1175, .08, .2, 'sine', .08); },
+    chime: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .5, 'sine', .09)),
+    sparkle: () => [1175, 1480, 1760, 2093].forEach((f, i) => tone(f, i * .07, .3, 'triangle', .06)),
+    hug: () => [392, 494, 587, 784].forEach(f => tone(f, 0, 1.3, 'sine', .06)),
+    fanfare: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .6, 'triangle', .08))
+  };
+  /* music: looks for music.mp3 (main folder or photos/); if missing, only the effects play */
+  (function findMusic(list) {
+    const src = list.shift(); if (!src) return;
+    bgm.volume = .3;
+    bgm.onloadedmetadata = () => { musicReady = true; playMusic(); };
+    bgm.onerror = () => findMusic(list);
+    bgm.src = src; bgm.load();
+  })(['music.mp3', 'photos/music.mp3']);
+  function playMusic() { if (started && soundOn && musicReady && !ducked) bgm.play().catch(() => {}); }
+  const duck = on => { ducked = on; if (on) bgm.pause(); else playMusic(); };
+  function paintSound() {
+    soundBtn.classList.toggle('off', !soundOn); soundBtn.setAttribute('aria-pressed', soundOn);
+    soundBtn.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
+  }
+  paintSound();
+  soundBtn.addEventListener('click', e => {
+    e.stopPropagation(); started = true; soundOn = !soundOn; paintSound();
+    try { localStorage.setItem('lakshu-sound', soundOn ? 'on' : 'off'); } catch (err) { /* ignore */ }
+    if (soundOn) { audioCtx(); sfx.pop(); playMusic(); } else bgm.pause();
+  });
+  document.addEventListener('pointerdown', () => { if (!started) { started = true; audioCtx(); playMusic(); } }, { once: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else playMusic(); });
+  document.addEventListener('click', e => { if (e.target.closest('.btn:not(#openBtn),.quiet')) sfx.pop(); });
+
   /* ---- Background: a few still flowers/sparkles + a capped trickle of hearts ---- */
   const deco = $('#deco');
   [['cherry',5,14,34],['sparkle',90,16,16],['cherry',90,74,38],['sparkle',7,76,18],['sparkle',50,5,12],['flower',18,92,24],['flower',80,40,22]].forEach(([id,x,y,s],i) => {
@@ -68,7 +119,7 @@
   /* ---- Envelope ---- */
   const env = $('#envelope'), openBtn = $('#openBtn');
   openBtn.addEventListener('click', () => {
-    openBtn.disabled = true;
+    sfx.chime(); openBtn.disabled = true;
     env.classList.add('open');
     burst(env, 12);
     setTimeout(() => go('s2'), reduced ? 0 : 2200);
@@ -134,14 +185,14 @@
     btn.addEventListener('click', () => {
       if (!btn.classList.contains('opened')) opened++;
       btn.classList.add('opened'); $('.tag', btn).textContent = 'opened ♡';
-      tapSign.classList.add('gone'); burst(btn, 16);
+      tapSign.classList.add('gone'); burst(btn, 16); sfx.sparkle(); duck(true);
       setTimeout(() => { vp.src = g.src; $('#vidCap').textContent = g.caption; vd.showModal(); vp.play().catch(() => {}); }, reduced ? 0 : 450);
     });
   });
   const closeVid = () => { vp.pause(); vd.close(); };
   $('#vidClose').addEventListener('click', closeVid);
   vd.addEventListener('click', e => { if (e.target === vd) closeVid(); });
-  vd.addEventListener('close', () => { vp.pause(); if (opened) $('#toList').hidden = false; if (found && opened >= found) treeNote.hidden = false; });
+  vd.addEventListener('close', () => { vp.pause(); duck(false); if (opened) $('#toList').hidden = false; if (found && opened >= found) treeNote.hidden = false; });
   /* gentle snowfall on the tree screen */
   if (!reduced) {
     const snow = $('#snowfall');
@@ -162,11 +213,11 @@
   };
   addEventListener('resize', place);
   comeBtn.addEventListener('click', () => {
-    step++; place(); $$('#come .dots i')[step - 1].classList.add('on'); burst(comeBtn, 5);
+    step++; place(); $$('#come .dots i')[step - 1].classList.add('on'); burst(comeBtn, 5); sfx.step(step);
     if (step < 3) return;
     comeBtn.disabled = true;
     setTimeout(() => {
-      stage.classList.add('hug'); come.classList.add('gone'); burst(stage, 34);
+      stage.classList.add('hug'); come.classList.add('gone'); burst(stage, 34); sfx.hug();
       setTimeout(() => { $('#ringWrap').hidden = false; }, reduced ? 0 : 1200);
     }, reduced ? 0 : 650);
   });
@@ -174,7 +225,7 @@
   ringBox.addEventListener('click', () => {
     if (ringBox.classList.contains('opened')) return;
     ringBox.classList.add('opened'); $('#openSign').hidden = true;
-    burst(ringBox, 36); setTimeout(() => burst(stage, 28), 450);
+    burst(ringBox, 36); sfx.sparkle(); setTimeout(() => { burst(stage, 28); sfx.chime(); }, 450);
     $('#banner').hidden = false; $('#toList2').hidden = false;
   });
 
@@ -225,14 +276,14 @@
       b.classList.toggle('done', on); b.setAttribute('aria-pressed', on);
       done = on ? [...done, i] : done.filter(n => n !== i);
       saveDone(); updateCount();
-      if (on) burst($('.chk', b), 6);
-      if (done.length === WISHES.length) { burst(countEl, 36); setTimeout(() => burst(countEl, 30), 500); }
+      if (on) { burst($('.chk', b), 6); sfx.tick(); }
+      if (done.length === WISHES.length) { sfx.fanfare(); burst(countEl, 36); setTimeout(() => burst(countEl, 30), 500); }
     });
     li.appendChild(b); wishesEl.appendChild(li);
   });
   updateCount();
   $('#open2027').addEventListener('click', () => {
-    burst($('#open2027'), 26);
+    burst($('#open2027'), 26); sfx.sparkle();
     $('#pick').hidden = true; $('#listWrap').hidden = false;
     $('#listWrap').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   });
@@ -255,6 +306,6 @@
   $$('[data-answer]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.answer === 'time') return go('s8');
     answer.textContent = 'YAY! A fresh little beginning. I love you, Lakshu. ♡';
-    burst(b, 28); setTimeout(() => burst(answer, 20), 350); $('#yesNext').hidden = false; $('#otherHint').hidden = false; $('#timeBtn').classList.add('nudge');
+    sfx.fanfare(); burst(b, 28); setTimeout(() => burst(answer, 20), 350); $('#yesNext').hidden = false; $('#otherHint').hidden = false; $('#timeBtn').classList.add('nudge');
   }));
 })();
