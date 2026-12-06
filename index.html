@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Lakshu, from Mushy ♡</title>
+<meta name="theme-color" content="#F8DDE5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.1C4 6.6 6.3 5 8.4 5c1.5 0 2.8.8 3.6 2 .8-1.2 2.1-2 3.6-2C17.7 5 20 6.600 20 9.900 20 15.800 12 21 12 21z" fill="currentColor"/></symbol>
+    <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 2l2.2 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" fill="currentColor"/></symbol>
+    <symbol id="teddy" viewBox="0 0 200 220">
+      <circle cx="52" cy="40" r="22" fill="#C99180"/><circle cx="52" cy="40" r="11" fill="#F3C9C4"/>
+      <circle cx="148" cy="40" r="22" fill="#C99180"/><circle cx="148" cy="40" r="11" fill="#F3C9C4"/>
+      <ellipse cx="62" cy="190" rx="26" ry="22" fill="#C99180"/><ellipse cx="138" cy="190" rx="26" ry="22" fill="#C99180"/>
+      <ellipse cx="100" cy="148" rx="52" ry="55" fill="#D9A794"/>
+      <ellipse cx="100" cy="158" rx="30" ry="34" fill="#F6E3D4"/>
+      <ellipse cx="48" cy="140" rx="15" ry="26" fill="#D9A794" transform="rotate(25 48 140)"/>
+      <ellipse cx="152" cy="140" rx="15" ry="26" fill="#D9A794" transform="rotate(-25 152 140)"/>
+      <circle cx="100" cy="70" r="46" fill="#D9A794"/>
+      <ellipse cx="100" cy="84" rx="21" ry="16" fill="#F6E3D4"/>
+      <circle cx="82" cy="64" r="4.500" fill="#49363A"/><circle cx="118" cy="64" r="4.500" fill="#49363A"/>
+      <circle cx="83.500" cy="62.500" r="1.400" fill="#fff"/><circle cx="119.500" cy="62.500" r="1.400" fill="#fff"/>
+      <ellipse cx="100" cy="77" rx="6" ry="4.500" fill="#49363A"/>
+      <path d="M92 86q8 7 16 0" stroke="#49363A" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+      <ellipse cx="70" cy="80" rx="8" ry="5" fill="#F0A9B6" opacity=".7"/><ellipse cx="130" cy="80" rx="8" ry="5" fill="#F0A9B6" opacity=".7"/>
+      <path d="M100 176s-17-11-17-24c0-7 5-11 10-11 3 0 6 2 7 4 1-2 4-4 7-4 5 0 10 4 10 11 0 13-17 24-17 24z" fill="#E58AA0" transform="translate(0 -6)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<main>
+  <!-- 1 WELCOME -->
+  <section class="screen active" id="s1" aria-labelledby="t1">
+    <div class="center">
+      <p class="small">A little something for you</p>
+      <p class="hand big" aria-hidden="true">Hey Lakshu...</p>
+      <h1 id="t1">Umm... someone's favourite girl has something for him ♡</h1>
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-letter"><span class="hand">for Lakshu ♡</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <svg class="seal"><use href="#heart"/></svg>
+      </div>
+      <p class="lead">I made you a tiny little surprise, Lakshu. It has a little bit of my heart in it. Will you open it? 🧸</p>
+      <button class="btn" id="openBtn">Open it, babyyy 💌</button>
+    </div>
+  </section>
+
+  <!-- 2 APOLOGY -->
+  <section class="screen" id="s2" aria-labelledby="t2">
+    <div class="center">
+      <svg class="teddy float" role="img" aria-label="A teddy bear holding a little heart"><use href="#teddy"/></svg>
+      <div class="card">
+        <h2 id="t2">First things first... I'm sorry.</h2>
+        <p>I know things haven't been perfect, and I know I may have hurt you. I don't want to brush that aside or pretend it didn't happen. I genuinely want you to know that I'm sorry.</p>
+        <p class="hand note">Please know that your feelings matter to me. ♡</p>
+      </div>
+      <button class="btn" data-next="s3">There's more I want to say →</button>
+    </div>
+  </section>
+
+  <!-- 3 LETTER -->
+  <section class="screen" id="s3" aria-labelledby="t3">
+    <div class="center">
+      <h2 id="t3">A little letter for you</h2>
+      <article class="paper">
+        <svg class="paper-heart"><use href="#heart"/></svg>
+        <p>Dear Lakshu,</p>
+        <p>I know I haven't always handled things the way I should have, and I am genuinely sorry for the moments when I made you feel upset or hurt.</p>
+        <p>I don't want to make excuses. I just want to understand where I went wrong, listen to you better and make an effort to do better.</p>
+        <p>You mean so much to me, and I never want you to feel like your feelings don't matter. I know saying sorry is easy, but I want my actions to show you that I mean it.</p>
+        <p>I'm not asking you to forget everything instantly. I just hope we can talk, understand each other and work through this together.</p>
+        <p>With lots of love,</p>
+        <p class="hand sign">Your Mushy ♡</p>
+      </article>
+      <button class="btn" data-next="s4">A little trip down memory lane →</button>
+    </div>
+  </section>
+
+  <!-- 4 MEMORIES -->
+  <section class="screen" id="s4" aria-labelledby="t4">
+    <div class="center wide">
+      <h2 id="t4">Some moments I never want to forget</h2>
+      <p class="lead">A few little memories that make me smile.</p>
+      <div class="gallery" id="gallery"></div>
+      <button class="btn" data-next="s5">On to my promises →</button>
+    </div>
+  </section>
+
+  <!-- 5 PROMISES -->
+  <section class="screen" id="s5" aria-labelledby="t5">
+    <div class="center wide">
+      <h2 id="t5">Things I promise to work on</h2>
+      <p class="lead">Five little things, from my heart to yours.</p>
+      <ol class="promises">
+        <li><span class="num">01</span><svg><use href="#heart"/></svg><p>I promise to listen instead of reacting immediately.</p></li>
+        <li><span class="num">02</span><svg><use href="#heart"/></svg><p>I promise to communicate honestly and calmly.</p></li>
+        <li><span class="num">03</span><svg><use href="#heart"/></svg><p>I promise to respect your feelings, even when we disagree.</p></li>
+        <li><span class="num">04</span><svg><use href="#heart"/></svg><p>I promise to put effort into understanding you better.</p></li>
+        <li><span class="num">05</span><svg><use href="#heart"/></svg><p>I promise to show you through my actions that I care.</p></li>
+      </ol>
+      <p class="hand note">I know promises matter only when they're followed by actions. ♡</p>
+      <button class="btn" data-next="s6">Psst... one last thing →</button>
+    </div>
+  </section>
+
+  <!-- 6 GIFT -->
+  <section class="screen" id="s6" aria-labelledby="t6">
+    <div class="center">
+      <h2 id="t6">Psst... there's one more thing.</h2>
+      <p class="lead">There's a little something waiting for you.</p>
+      <button class="gift" id="gift" aria-expanded="false" aria-controls="secret" aria-label="Open the gift box">
+        <span class="gift-lid"><i class="bow"></i></span>
+        <span class="gift-box"><i class="ribbon"></i></span>
+      </button>
+      <div class="card secret" id="secret" hidden>
+        <p>Even on difficult days, you're someone I want to understand, choose and grow with. I don't expect everything to become perfect overnight. I just want us to keep trying, together. ♡</p>
+      </div>
+      <button class="btn" id="finalBtn" data-next="s7" hidden>Okay, the final thing →</button>
+    </div>
+  </section>
+
+  <!-- 7 FINAL -->
+  <section class="screen" id="s7" aria-labelledby="t7">
+    <div class="center">
+      <svg class="teddy float" role="img" aria-label="A teddy bear holding a little heart"><use href="#teddy"/></svg>
+      <p class="hand big">So, Lakshu...</p>
+      <h2 id="t7">Can we make things better, one little step at a time?</h2>
+      <p class="lead">No pressure. I just wanted you to know how much this means to me.</p>
+      <div class="choices">
+        <button class="btn" data-answer="yes">Okay, let's try ♡</button>
+        <button class="btn ghost" data-answer="time">I need a little time</button>
+      </div>
+      <p class="answer" id="answer" role="status" aria-live="polite"></p>
+      <p class="hand sign-off">With all my love,<br>Mushy ♡</p>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
