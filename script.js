@@ -15,7 +15,7 @@
   let soundOn = true;
   try { soundOn = localStorage.getItem('lakshu-sound') !== 'off'; } catch (e) { /* ignore */ }
   const bgm = $('#bgm'), soundBtn = $('#soundBtn');
-  let ac = null, started = false, ducked = false, musicReady = false;
+  let ac = null, started = false, ducked = false;
   const audioCtx = () => {
     if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
     if (ac && ac.state === 'suspended') ac.resume();
@@ -38,14 +38,17 @@
     fanfare: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .6, 'triangle', .08))
   };
   /* music: looks for music.mp3 (main folder or photos/); if missing, only the effects play */
+  let musicFailed = false;
   (function findMusic(list) {
-    const src = list.shift(); if (!src) return;
+    const src = list.shift();
+    if (!src) { musicFailed = true; return; }
     bgm.volume = .3;
-    bgm.onloadedmetadata = () => { musicReady = true; playMusic(); };
     bgm.onerror = () => findMusic(list);
-    bgm.src = src; bgm.load();
+    bgm.src = src;
   })(['music.mp3', 'photos/music.mp3']);
-  function playMusic() { if (started && soundOn && musicReady && !ducked) bgm.play().catch(() => {}); }
+  function playMusic() {
+    if (started && soundOn && !ducked && !musicFailed && bgm.src) { const p = bgm.play(); if (p && p.catch) p.catch(() => {}); }
+  }
   const duck = on => { ducked = on; if (on) bgm.pause(); else playMusic(); };
   function paintSound() {
     soundBtn.classList.toggle('off', !soundOn); soundBtn.setAttribute('aria-pressed', soundOn);
