@@ -127,7 +127,7 @@
     probe.preload = 'metadata';
     (function next() {
       const src = list.shift(); if (!src) return;
-      probe.onloadedmetadata = () => { g.src = src; btn.hidden = false; found++; toTree.hidden = false; };
+      probe.onloadedmetadata = () => { g.src = src; btn.hidden = false; found++; toTree.dataset.next = 's14'; };
       probe.onerror = next;
       probe.src = src;
     })();
@@ -141,7 +141,7 @@
   const closeVid = () => { vp.pause(); vd.close(); };
   $('#vidClose').addEventListener('click', closeVid);
   vd.addEventListener('click', e => { if (e.target === vd) closeVid(); });
-  vd.addEventListener('close', () => { vp.pause(); if (found && opened >= found) treeNote.hidden = false; });
+  vd.addEventListener('close', () => { vp.pause(); if (opened) $('#toList').hidden = false; if (found && opened >= found) treeNote.hidden = false; });
   /* gentle snowfall on the tree screen */
   if (!reduced) {
     const snow = $('#snowfall');
@@ -152,6 +152,90 @@
     }
   }
   /* __DEMO_HOOK__ */
+
+  /* ---- Hug scene: tap the heart 3 times, the teddies hug, then a little ring box appears ---- */
+  const stage = $('#stage'), girl = $('#girl'), boy = $('#boy'), comeBtn = $('#comeBtn'), come = $('#come');
+  let step = 0;
+  const place = () => {
+    const D = Math.max(0, stage.clientWidth / 2 - girl.offsetWidth + 8), p = step / 3;
+    girl.style.transform = `translateX(${D * p}px)`; boy.style.transform = `translateX(${-D * p}px)`;
+  };
+  addEventListener('resize', place);
+  comeBtn.addEventListener('click', () => {
+    step++; place(); $$('#come .dots i')[step - 1].classList.add('on'); burst(comeBtn, 5);
+    if (step < 3) return;
+    comeBtn.disabled = true;
+    setTimeout(() => {
+      stage.classList.add('hug'); come.classList.add('gone'); burst(stage, 34);
+      setTimeout(() => { $('#ringWrap').hidden = false; }, reduced ? 0 : 1200);
+    }, reduced ? 0 : 650);
+  });
+  const ringBox = $('#ringBox');
+  ringBox.addEventListener('click', () => {
+    if (ringBox.classList.contains('opened')) return;
+    ringBox.classList.add('opened'); $('#openSign').hidden = true;
+    burst(ringBox, 36); setTimeout(() => burst(stage, 28), 450);
+    $('#banner').hidden = false; $('#toList2').hidden = false;
+  });
+
+  /* ---- 2027 list: tap the badge, 27 things appear, tap one to tick it off ---- */
+  const WISHES = [
+    'Our staycation: one whole day, just us',
+    'A little trip together',
+    'Hugs that go on as long as we want',
+    'Holding hands the whole walk',
+    'A cute date where we dress up for each other',
+    'A slow dance to a song we both love',
+    'Cuddling through a whole movie',
+    'Cooking something together (even if it goes wrong)',
+    'Cute photos of just us',
+    'One dessert, two spoons',
+    'Watching a sunset together',
+    'Writing each other little letters',
+    'Staying up late talking about everything',
+    'A playlist of our songs',
+    'A lazy morning with breakfast in bed',
+    'A kiss in a totally random place',
+    'Trying something new together',
+    'A long drive or ride with no plan',
+    'Something cute that matches',
+    'A mini photoshoot for the two of us',
+    'Surprising each other with a tiny gift',
+    'A no-phones evening, just us',
+    'A game where the loser owes a hug and a kiss',
+    'Forehead kisses for no reason',
+    'Making up with a hug after every silly fight',
+    'A night walk under the stars',
+    'Choosing each other, every single day'
+  ];
+  const wishesEl = $('#wishes'), countEl = $('#count'), KEY = 'lakshu-2027';
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { done = []; }
+  const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage unavailable: fine */ } };
+  const updateCount = () => { countEl.textContent = done.length + ' of ' + WISHES.length + ' ♡'; };
+  WISHES.forEach((text, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.className = 'wish'; b.type = 'button'; b.style.setProperty('--i', i);
+    b.setAttribute('aria-pressed', done.includes(i));
+    if (done.includes(i)) b.classList.add('done');
+    b.innerHTML = '<span class="no">' + String(i + 1).padStart(2, '0') + '</span><span class="tx"></span><span class="chk" aria-hidden="true"></span>';
+    $('.tx', b).textContent = text;
+    b.addEventListener('click', () => {
+      const on = !b.classList.contains('done');
+      b.classList.toggle('done', on); b.setAttribute('aria-pressed', on);
+      done = on ? [...done, i] : done.filter(n => n !== i);
+      saveDone(); updateCount();
+      if (on) burst($('.chk', b), 6);
+      if (done.length === WISHES.length) { burst(countEl, 36); setTimeout(() => burst(countEl, 30), 500); }
+    });
+    li.appendChild(b); wishesEl.appendChild(li);
+  });
+  updateCount();
+  $('#open2027').addEventListener('click', () => {
+    burst($('#open2027'), 26);
+    $('#pick').hidden = true; $('#listWrap').hidden = false;
+    $('#listWrap').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
 
   /* ---- Promises stagger ---- */
   $$('.promises li').forEach((li, i) => li.style.setProperty('--i', i));

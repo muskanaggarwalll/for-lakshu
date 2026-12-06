@@ -35,6 +35,23 @@
       <ellipse cx="70" cy="80" rx="8" ry="5" fill="#F0A9B6" opacity=".7"/><ellipse cx="130" cy="80" rx="8" ry="5" fill="#F0A9B6" opacity=".7"/>
       <path d="M100 176s-17-11-17-24c0-7 5-11 10-11 3 0 6 2 7 4 1-2 4-4 7-4 5 0 10 4 10 11 0 13-17 24-17 24z" fill="#E58AA0" transform="translate(0 -6)"/>
     </symbol>
+    <symbol id="teddy2" viewBox="0 0 200 220">
+      <circle cx="52" cy="40" r="22" fill="#9A8CC8"/><circle cx="52" cy="40" r="11" fill="#F3C9C4"/>
+      <circle cx="148" cy="40" r="22" fill="#9A8CC8"/><circle cx="148" cy="40" r="11" fill="#F3C9C4"/>
+      <ellipse cx="62" cy="190" rx="26" ry="22" fill="#9A8CC8"/><ellipse cx="138" cy="190" rx="26" ry="22" fill="#9A8CC8"/>
+      <ellipse cx="100" cy="148" rx="52" ry="55" fill="#B3A6DB"/>
+      <ellipse cx="100" cy="158" rx="30" ry="34" fill="#EFE8F8"/>
+      <ellipse cx="48" cy="140" rx="15" ry="26" fill="#B3A6DB" transform="rotate(25 48 140)"/>
+      <ellipse cx="152" cy="140" rx="15" ry="26" fill="#B3A6DB" transform="rotate(-25 152 140)"/>
+      <circle cx="100" cy="70" r="46" fill="#B3A6DB"/>
+      <ellipse cx="100" cy="84" rx="21" ry="16" fill="#EFE8F8"/>
+      <circle cx="82" cy="64" r="4.500" fill="#49363A"/><circle cx="118" cy="64" r="4.500" fill="#49363A"/>
+      <circle cx="83.500" cy="62.500" r="1.400" fill="#fff"/><circle cx="119.500" cy="62.500" r="1.400" fill="#fff"/>
+      <ellipse cx="100" cy="77" rx="6" ry="4.500" fill="#49363A"/>
+      <path d="M92 86q8 7 16 0" stroke="#49363A" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+      <ellipse cx="70" cy="80" rx="8" ry="5" fill="#F0A9B6" opacity=".7"/><ellipse cx="130" cy="80" rx="8" ry="5" fill="#F0A9B6" opacity=".7"/>
+      <path d="M100 176s-17-11-17-24c0-7 5-11 10-11 3 0 6 2 7 4 1-2 4-4 7-4 5 0 10 4 10 11 0 13-17 24-17 24z" fill="#E58AA0" transform="translate(0 -6)"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -235,7 +252,7 @@
         <p>Thank you for giving your Mushy another chance. I promise I'll make an effort to show you how much you mean to me.</p>
         <p>I love you, Lakshu. Always your Mushy. ♡</p>
       </div>
-      <button class="btn" id="toTree" data-next="s14" hidden>One more surprise 🎄</button>
+      <button class="btn" id="toTree" data-next="s16">One more surprise ✨</button>
     </div>
   </section>
 
@@ -283,6 +300,46 @@
         <span class="sticker">tap a gift ♡</span>
       </div>
       <p class="hand sign-off" id="treeNote" hidden>I love you, Lakshu.<br>Always your Mushy ♡</p>
+      <button class="btn" id="toList" data-next="s16" hidden>One last thing ✨</button>
+    </div>
+  </section>
+<section class="screen" id="s16" data-theme="blush" aria-labelledby="t16">
+    <div class="center">
+      <h2 id="t16" class="sr-only">A hug and a little surprise</h2>
+      <div class="stage" id="stage">
+        <div class="tdoll girl" id="girl"><svg viewBox="0 0 200 220" role="img" aria-label="A teddy bear with a pink bow"><use href="#teddy"/><path d="M122 28L102 16V40ZM122 28L142 16V40Z" fill="#E58AA0" stroke="#B8485E" stroke-width="2" stroke-linejoin="round"/><circle cx="122" cy="28" r="5" fill="#B8485E"/></svg></div>
+        <div class="tdoll boy" id="boy"><svg viewBox="0 0 200 220" role="img" aria-label="A lavender teddy bear with a bow tie"><use href="#teddy2"/><path d="M100 112L82 101V123ZM100 112L118 101V123Z" fill="#6E2A3C"/><circle cx="100" cy="112" r="4.5" fill="#B8485E"/></svg></div>
+        <div class="ring-wrap" id="ringWrap" hidden>
+          <button class="ringbox" id="ringBox" aria-label="Open the little box"><span class="ring"></span><span class="rb-lid"></span><span class="rb-base"></span></button>
+          <span class="sticker" id="openSign" aria-hidden="true">open me</span>
+        </div>
+        <div class="banner hand" id="banner" hidden>Mushy ♡ Lakshu</div>
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+      <div class="come" id="come">
+        <button class="come-btn" id="comeBtn" aria-label="Bring the teddies closer"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="sticker" aria-hidden="true">tap ♡</span>
+      </div>
+      <button class="btn" id="toList2" data-next="s15" hidden>On to our 2027 list →</button>
+    </div>
+  </section>
+
+  <!-- 15 2027 LIST -->
+  <section class="screen" id="s15" data-theme="blush" aria-labelledby="t15">
+    <div class="center wide">
+      <h2 id="t15">Our 2027 ♡</h2>
+      <div class="pick" id="pick">
+        <button class="year-badge" id="open2027" aria-label="Tap to see our 2027 list">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#badge"/></svg>
+          <b>2027</b>
+        </button>
+        <span class="sticker" aria-hidden="true">tap me ♡</span>
+      </div>
+      <div class="card notebook list-card" id="listWrap" hidden>
+        <p class="hand count" id="count" aria-live="polite">0 of 27 ♡</p>
+        <ul class="wishes" id="wishes"></ul>
+      </div>
     </div>
   </section>
 </main>

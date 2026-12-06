@@ -15,3 +15,12 @@ After "WAITTTT, REALLY?!" a button "One more surprise 🎄" opens a Christmas tr
 Upload your videos to the repo as `video1.mp4` (first gift) and `video2.mp4` (second gift). Each must be MP4 (H.264), under 25 MB.
 Only gifts whose video exists appear. With no videos, the surprise button stays hidden.
 Captions: `GIFTS` list in `script.js`.
+
+## 2027 list (final screen)
+After the gifts (or straight after "WAITTTT, REALLY?!" if there are no videos), "One last thing ✨" opens a "Our 2027" badge. Tapping it reveals 27 things to do together. Each can be ticked off (saved on that device).
+Edit the 27 lines in the `WISHES` list at the bottom of `script.js`.
+
+## Hug + ring box scene (new)
+After the gift tree (or straight after "WAITTTT, REALLY?!" when there are no videos), a scene with two teddies appears.
+Tap the heart 3 times: the teddies hug, a ring box appears, tap it to open. Then "On to our 2027 list" continues.
+The banner text ("Mushy ♡ Lakshu") is in index.html (id="banner").

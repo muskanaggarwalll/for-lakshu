@@ -220,3 +220,71 @@ main{overflow-x:clip}
 #s14{overflow:hidden}#s14::after{z-index:3}
 .snow{height:700px;bottom:-654px;border-radius:50% 50% 0 0/90px 90px 0 0}
 .tap-sign .sticker{background:var(--peach)}
+
+/* ---- 2027 list ---- */
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:1rem}
+.pick[hidden]{display:none}
+.year-badge{position:relative;width:min(250px,70vw);aspect-ratio:1;background:none;border:0;color:var(--peach);cursor:pointer;display:grid;place-items:center;animation:wiggle 3.2s ease-in-out infinite;filter:drop-shadow(5px 7px 0 rgba(110,42,60,.18))}
+.year-badge svg{position:absolute;inset:0;width:100%;height:100%}
+.year-badge b{position:relative;font:600 clamp(2.4rem,11vw,3.4rem) var(--serif);color:var(--wine)}
+.year-badge:hover{transform:scale(1.05)}
+.year-badge:focus-visible{outline:3px solid var(--brown);outline-offset:6px;border-radius:50%}
+.pick .sticker{right:-10px;bottom:6px;transform:rotate(8deg);font-size:1.5rem}
+.list-card{max-width:56rem;margin-top:22px;padding-top:2.6rem;animation:in .7s ease both}
+.list-card[hidden]{display:none}
+.count{font-size:1.8rem!important;color:var(--cherry);text-align:center!important;line-height:1;margin-bottom:1.1rem}
+.wishes{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:.75rem}
+@media (min-width:700px){.wishes{grid-template-columns:1fr 1fr;gap:.85rem 1rem}}
+.wish{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;background:var(--white);border:2px solid var(--wine);border-radius:12px;padding:.7rem .85rem;cursor:pointer;font:400 .98rem/1.4 var(--sans);color:var(--brown);box-shadow:3px 4px 0 rgba(110,42,60,.15);opacity:0;transform:scale(.92);animation:pop .45s ease forwards;animation-delay:calc(var(--i)*70ms);transition:background .25s}
+.wish:hover{background:var(--blush)}
+.wish:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.wish .no{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--peach);color:var(--wine);font:600 .8rem var(--serif)}
+.wish .tx{flex:1}
+.wish .chk{flex:none;width:24px;height:24px;border:2px solid var(--wine);border-radius:50%;display:grid;place-items:center;background:var(--cream);transition:background .25s}
+.wish.done{background:var(--pink)}
+.wish.done .chk{background:var(--cherry);border-color:var(--cherry)}
+.wish.done .chk::after{content:"♥";color:var(--cream);font-size:.8rem;line-height:1}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.year-badge{animation:none}.wish{opacity:1;transform:none}}
+.snow{pointer-events:none}
+#s14 .center>:not(.scene){position:relative;z-index:2}
+
+/* ---- hug scene ---- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{--w:clamp(96px,27vw,140px);position:relative;width:min(480px,94vw);height:300px;margin-top:1rem}
+.tdoll{position:absolute;bottom:26px;width:var(--w);transition:transform .7s cubic-bezier(.4,1.3,.5,1);z-index:2}
+.tdoll svg{display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(3px 5px 0 rgba(110,42,60,.18))}
+.girl{left:0}.boy{right:0}
+.ground{position:absolute;left:-12%;right:-12%;bottom:0;height:50px;background:var(--pink);border-radius:50%/60% 60% 0 0;box-shadow:inset 0 5px 0 rgba(255,255,255,.5);z-index:1}
+.hug .girl svg{animation:hugL 2.4s ease-in-out infinite}.hug .boy svg{animation:hugR 2.4s ease-in-out infinite}
+@keyframes hugL{0%,100%{transform:rotate(5deg)}50%{transform:rotate(8deg) translateY(-4px)}}
+@keyframes hugR{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-8deg) translateY(-4px)}}
+.come{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:1.2rem;transition:opacity .5s}
+.come.gone{opacity:0;pointer-events:none;height:0;margin:0;overflow:hidden}
+.come-btn{width:84px;height:84px;border-radius:50%;border:2px solid var(--wine);background:var(--cherry);color:var(--cream);cursor:pointer;display:grid;place-items:center;box-shadow:3px 5px 0 var(--rose);animation:beat 1.6s ease-in-out infinite}
+.come-btn svg{width:38px;height:38px}.come-btn:active{transform:translate(2px,3px);box-shadow:1px 2px 0 var(--rose)}
+.come-btn:focus-visible{outline:3px solid var(--brown);outline-offset:4px}
+.dots{display:flex;gap:.5rem;margin-top:.8rem}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--wine);background:var(--cream);transition:background .3s}.dots i.on{background:var(--cherry)}
+.come .sticker{left:calc(50% + 52px);top:2px;font-size:1.3rem}
+.ring-wrap{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:3;animation:in .7s ease both}
+.ring-wrap[hidden]{display:none}
+.ringbox{position:relative;display:block;width:76px;height:64px;background:none;border:0;cursor:pointer;animation:wiggle 3s ease-in-out infinite}
+.ringbox.opened{animation:none;cursor:default}
+.rb-base,.rb-lid{position:absolute;left:0;right:0;border:2px solid var(--wine);background:var(--cherry);border-radius:8px}
+.rb-base{bottom:0;height:36px}.rb-lid{bottom:30px;height:26px;background:#C9566B;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.ring{position:absolute;left:50%;bottom:26px;width:30px;height:30px;margin-left:-15px;border:5px solid #FFD58A;border-radius:50%;opacity:0;transition:transform .8s .25s,opacity .4s .25s;z-index:1}
+.ring::before{content:"";position:absolute;left:50%;top:-12px;width:12px;height:12px;margin-left:-6px;background:#CFE6FF;border:2px solid #FFD58A;transform:rotate(45deg)}
+.ringbox.opened .rb-lid{transform:rotate(-125deg)}
+.ringbox.opened .ring{opacity:1;transform:translateY(-34px);filter:drop-shadow(0 0 8px #FFE7A8)}
+.ring-wrap .sticker{left:78px;top:6px;font-size:1.2rem}
+.banner{position:absolute;left:50%;top:-52px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font-size:1.7rem;color:var(--wine);background:var(--cream);border:2px dashed var(--wine);padding:.1rem 1rem;z-index:3;animation:in .7s ease both}
+.banner[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.come-btn,.ringbox,.hug .girl svg,.hug .boy svg{animation:none}}
+.stage{margin-top:4.6rem}
+.ring-wrap{top:30px}
+.banner{top:-78px}
+.rb-lid{transform-origin:0 100%}
+.ringbox.opened .rb-lid{transform:rotate(-118deg)}
+.ringbox.opened .ring{transform:translateY(-30px)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ring-wrap,.banner{animation:fadeIn .7s ease both}
