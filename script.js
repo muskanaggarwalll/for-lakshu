@@ -17,9 +17,9 @@
 
   /* ---- Background: a few still flowers/sparkles + a capped trickle of hearts ---- */
   const deco = $('#deco');
-  [['flower',6,12,26],['sparkle',88,18,16],['flower',92,72,30],['sparkle',8,78,18],['sparkle',50,6,12],['flower',20,92,22]].forEach(([id,x,y,s],i) => {
+  [['cherry',5,14,34],['sparkle',90,16,16],['cherry',90,74,38],['sparkle',7,76,18],['sparkle',50,5,12],['flower',18,92,24],['flower',80,40,22]].forEach(([id,x,y,s],i) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    el.setAttribute('class', id === 'sparkle' && !reduced ? 'tw' : '');
+    el.setAttribute('class', (id === 'sparkle' && !reduced ? 'tw ' : '') + id);
     el.style.cssText = `left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${i * .7}s`;
     el.innerHTML = `<use href="#${id}"/>`;
     deco.appendChild(el);
