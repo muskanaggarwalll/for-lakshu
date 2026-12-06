@@ -24,3 +24,6 @@ Edit the 27 lines in the `WISHES` list at the bottom of `script.js`.
 After the gift tree (or straight after "WAITTTT, REALLY?!" when there are no videos), a scene with two teddies appears.
 Tap the heart 3 times: the teddies hug, a ring box appears, tap it to open. Then "On to our 2027 list" continues.
 The banner text ("Mushy ♡ Lakshu") is in index.html (id="banner").
+
+## "Yes, my Mushy" now continues
+Clicking "Yes, my Mushy ♡" shows the YAY line and a button "There's more for you ♡", which leads to the celebration screen and then the same ending as the other path (surprise, gift tree, hug scene, 2027 list).
