@@ -115,27 +115,55 @@
   $('#lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
-  /* ---- Optional videos: each card appears only if its file exists (main folder or photos/) ---- */
-  const VIDEOS = [
-    { file: 'video1.mp4', caption: 'A little video for you ♡' },
-    { file: 'video2.mp4', caption: 'Another little something ♡' }
-  ];
-  const videosEl = $('#videos');
-  VIDEOS.forEach((v, i) => {
-    const fig = document.createElement('figure'), vid = document.createElement('video'), cap = document.createElement('figcaption');
-    fig.className = 'video-card'; fig.hidden = true; fig.style.setProperty('--r', (i ? -1.2 : 1.2) + 'deg');
-    Object.assign(vid, { controls: true, preload: 'metadata' }); vid.playsInline = true;
-    vid.setAttribute('aria-label', v.caption);
-    cap.className = 'hand'; cap.textContent = v.caption;
-    fig.append(vid, cap); videosEl.appendChild(fig);
-    const list = [v.file, 'photos/' + v.file];
-    (function tryNext() {
-      const src = list.shift(); if (!src) return;
-      vid.onloadedmetadata = () => { fig.hidden = false; };
-      vid.onerror = tryNext;
-      vid.src = src;
-    })();
+  
+/* ---- Two video memories ---- */
+const VIDEOS = [
+  { file: 'video1.mp4', caption: 'A little moment with you ♡' },
+  { file: 'video2.mp4', caption: 'Another memory I love 💗' }
+];
+
+const videosEl = $('#videos');
+
+VIDEOS.forEach((v, i) => {
+  const fig = document.createElement('figure');
+  const vid = document.createElement('video');
+  const cap = document.createElement('figcaption');
+
+  fig.className = 'video-card';
+  fig.hidden = true;
+  fig.style.setProperty('--r', (i ? -1.2 : 1.2) + 'deg');
+
+  Object.assign(vid, {
+    controls: true,
+    preload: 'metadata'
   });
+
+  vid.playsInline = true;
+  vid.setAttribute('aria-label', v.caption);
+
+  cap.className = 'hand';
+  cap.textContent = v.caption;
+
+  fig.append(vid, cap);
+  videosEl.appendChild(fig);
+
+  const paths = [v.file, 'photos/' + v.file];
+
+  function tryNext() {
+    const src = paths.shift();
+    if (!src) return;
+
+    vid.onloadedmetadata = () => {
+      fig.hidden = false;
+    };
+
+    vid.onerror = tryNext;
+    vid.src = src;
+  }
+
+  tryNext();
+});
+
 
   /* ---- Promises stagger ---- */
   $$('.promises li').forEach((li, i) => li.style.setProperty('--i', i));
