@@ -91,3 +91,24 @@ main{position:relative;z-index:1}
 @media (min-width:768px){.paper{padding:3rem 3.4rem;font-size:1.15rem}.teddy{width:180px;height:198px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 .promises li{opacity:1;transform:none}#hearts{display:none}}
+
+/* ---- v2 additions ---- */
+#deco{position:fixed;inset:0;pointer-events:none;z-index:0}
+#deco svg{position:absolute;color:var(--rose);opacity:.28}
+#deco .tw{animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.08}}
+.quiet{background:none;border:0;font:400 .95rem var(--sans);color:var(--brown);opacity:.75;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-top:1rem;padding:.5rem}
+.quiet:hover{opacity:1}
+.quiet:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.note-card{font-family:var(--hand);font-size:1.55rem;line-height:1.5;font-weight:500;transform:rotate(.8deg)}
+.card.ask .strong{font-family:var(--serif);font-size:1.4rem;color:var(--rose-deep);margin:.8rem 0}
+.card p{text-align:left}
+.card.ask p,.secret p{text-align:center}
+.polaroid{cursor:zoom-in}
+.polaroid:focus-visible{outline:3px solid var(--brown);outline-offset:4px}
+dialog{margin:auto;max-width:min(92vw,520px);border:0;border-radius:6px;padding:14px 14px 10px;background:var(--white);box-shadow:0 20px 60px rgba(73,54,58,.4);text-align:center}
+dialog::backdrop{background:rgba(73,54,58,.55)}
+dialog img{width:100%;max-height:70vh;object-fit:contain;display:block}
+dialog .hand{font-size:1.5rem;padding:.6rem 0 .2rem}
+dialog .close{margin:0 0 10px;padding:.4rem 1.1rem;font-size:.9rem;box-shadow:none}
+@media (prefers-reduced-motion:reduce){#deco .tw{animation:none}}

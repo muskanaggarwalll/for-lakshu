@@ -14,6 +14,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.1C4 6.6 6.3 5 8.4 5c1.5 0 2.8.8 3.6 2 .8-1.2 2.1-2 3.6-2C17.7 5 20 6.600 20 9.900 20 15.800 12 21 12 21z" fill="currentColor"/></symbol>
+    <symbol id="flower" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.500" r="4"/><circle cx="18.500" cy="10" r="4"/><circle cx="16" cy="18" r="4"/><circle cx="8" cy="18" r="4"/><circle cx="5.500" cy="10" r="4"/></g><circle cx="12" cy="12" r="3.200" fill="#FFF8F0"/></symbol>
     <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 2l2.2 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" fill="currentColor"/></symbol>
     <symbol id="teddy" viewBox="0 0 200 220">
       <circle cx="52" cy="40" r="22" fill="#C99180"/><circle cx="52" cy="40" r="11" fill="#F3C9C4"/>
@@ -35,6 +36,7 @@
   </defs>
 </svg>
 
+<div id="deco" aria-hidden="true"></div>
 <div id="hearts" aria-hidden="true"></div>
 
 <main>
@@ -138,14 +140,101 @@
       <h2 id="t7">Can we make things better, one little step at a time?</h2>
       <p class="lead">No pressure. I just wanted you to know how much this means to me.</p>
       <div class="choices">
-        <button class="btn" data-answer="yes">Okay, let's try ♡</button>
+        <button class="btn" data-answer="yes">Yes, my Mushy ♡</button>
         <button class="btn ghost" data-answer="time">I need a little time</button>
       </div>
       <p class="answer" id="answer" role="status" aria-live="polite"></p>
       <p class="hand sign-off">With all my love,<br>Mushy ♡</p>
     </div>
   </section>
+
+  <!-- 8 GENTLE REACTION (after "I need a little time") -->
+  <section class="screen" id="s8" aria-labelledby="t8">
+    <div class="center">
+      <svg class="teddy float" role="img" aria-label="A teddy bear holding a little heart"><use href="#teddy"/></svg>
+      <h2 id="t8">Achaaa, my babyyy... 🥺</h2>
+      <p class="lead">I understand, my love. I know I can't expect everything to become okay in one moment. But before you go, can your Mushy tell you a few little things?</p>
+      <button class="btn" data-next="s9">Okay, tell me, Mushy ♡</button>
+      <button class="quiet" data-next="s13">I'd rather just have some time</button>
+    </div>
+  </section>
+
+  <!-- 9 HOW SPECIAL HE IS -->
+  <section class="screen" id="s9" aria-labelledby="t9">
+    <div class="center">
+      <h2 id="t9">Lakshu, you're really special to me.</h2>
+      <div class="card">
+        <p>Lakshu, I hope you know that you're really, really special to me. I don't ever want you to feel that your feelings don't matter or that I'm taking you for granted.</p>
+        <p>I know saying sorry isn't enough. I don't just want to tell you that I'll do better; I want you to actually see it in my actions.</p>
+        <p>I want to understand you better, listen to you properly, be more patient, and make sure you feel loved, valued, and appreciated.</p>
+        <p>You deserve that, and I want to be better at giving you that.</p>
+      </div>
+      <button class="btn" data-next="s10">There's a little more ♡</button>
+      <button class="quiet" data-next="s13">I'd rather just have some time</button>
+    </div>
+  </section>
+
+  <!-- 10 ONE LITTLE PROMISE -->
+  <section class="screen" id="s10" aria-labelledby="t10">
+    <div class="center">
+      <h2 id="t10">Can I make one little promise? 💌</h2>
+      <article class="paper note-card">
+        <svg class="paper-heart"><use href="#flower"/></svg>
+        <p>I won't ask you to forget what happened or pretend that everything is okay. I'll give you the time you need. But I also want you to know that I'm willing to put in the effort, work on myself, and make things better, one little step at a time.</p>
+        <p>I don't want to be someone who just says sorry. I want to be someone who makes you feel the difference.</p>
+      </article>
+      <button class="btn" data-next="s11">One more thing... 🧸</button>
+      <button class="quiet" data-next="s13">I'd rather just have some time</button>
+    </div>
+  </section>
+
+  <!-- 11 FORGIVENESS REQUEST -->
+  <section class="screen" id="s11" aria-labelledby="t11">
+    <div class="center">
+      <svg class="teddy float" role="img" aria-label="A teddy bear holding a little heart"><use href="#teddy"/></svg>
+      <h2 id="t11">Umm... Lakshu? 🥺👉👈</h2>
+      <div class="card ask">
+        <p>Your Mushy has one tiny little question...</p>
+        <p class="strong">Will you forgive me, please?</p>
+        <p>I know I might need to earn that forgiveness, and I'm ready to make the effort. I love you, my favourite person, and I really don't want to stop choosing us.</p>
+        <p>Can I have one more chance to make you smile, love you better, and show you how much you mean to me?</p>
+        <p>Pretty please, with all my heart? 🥹💗</p>
+      </div>
+      <div class="choices">
+        <button class="btn" data-final="s12">Okay, I forgive you, my Mushy ♡</button>
+        <button class="btn ghost" data-final="s13">I still need a little time</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 FORGIVEN -->
+  <section class="screen" id="s12" aria-labelledby="t12">
+    <div class="center">
+      <svg class="teddy float" role="img" aria-label="A happy teddy bear holding a little heart"><use href="#teddy"/></svg>
+      <h2 id="t12">WAITTTT, REALLY?! 🥹💗</h2>
+      <div class="card">
+        <p>Come here, youuu! Sending you the biggest virtual hug and a million kisses!</p>
+        <p>Thank you for giving your Mushy another chance. I promise I'll make an effort to show you how much you mean to me.</p>
+        <p>I love you, Lakshu. Always your Mushy. ♡</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 TAKE YOUR TIME -->
+  <section class="screen" id="s13" aria-labelledby="t13">
+    <div class="center">
+      <svg class="teddy float" role="img" aria-label="A teddy bear holding a little heart"><use href="#teddy"/></svg>
+      <h2 id="t13">That's okay, my love.</h2>
+      <div class="card">
+        <p>Take all the time you need. I don't want you to say yes just because I asked.</p>
+        <p>Just remember that you're loved, you're important, and I'm genuinely sorry. I'll let my actions speak for me.</p>
+        <p>Sending you the softest hug. Take care, babyyy. ♡</p>
+      </div>
+      <p class="hand sign-off">Always yours,<br>Mushy ♡</p>
+    </div>
+  </section>
 </main>
+<dialog id="lightbox" aria-label="Photo viewer"><button class="btn ghost close" id="lbClose">Close</button><img id="lbImg" alt=""><p class="hand" id="lbCap"></p></dialog>
 <script src="script.js"></script>
 </body>
 </html>

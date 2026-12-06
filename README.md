@@ -1,26 +1,11 @@
-# For Lakshu, from Mushy ♡
+# For Lakshu, from Mushy ♡ (v2)
 
-A personal apology website in plain HTML, CSS and JavaScript. No framework, no backend, no tracking.
+Update files: `index.html`, `style.css`, `script.js`. Photos are NOT in this zip, so your own photos are never overwritten.
 
-## Open it
-Double-click `index.html`. That's it. (Fonts load from Google Fonts when online; the site falls back to similar system fonts offline.)
+## Upload to GitHub
+1. Extract the zip.
+2. Repo `for-lakshu` > **Add file > Upload files**. Drag in `index.html`, `style.css`, `script.js` (and README.md if you like). Commit. GitHub replaces the old versions.
+3. Wait ~1 minute, then hard refresh the site (Ctrl+Shift+R).
 
-## Add your own photos
-1. Pick up to 6 photos and crop them roughly square.
-2. Name them `memory1.jpg` ... `memory6.jpg` and drop them into the `photos/` folder, replacing the placeholders.
-3. Refresh the page.
-
-**Fewer than 6 photos?** Delete the unused files from `photos/` (or remove their lines from the `MEMORIES` list at the top of `script.js`). Only photos that exist are shown, so there are never broken image icons.
-**Edit captions or alt text** in the same `MEMORIES` list.
-Tip: keep each photo under ~500 KB so it loads fast.
-
-## Test checklist
-Click through all 7 screens; open the gift (click again to close it); try both final buttons; resize the window to phone width; turn on "reduce motion" in your OS to see animations calm down; Tab through with the keyboard.
-
-## Publish free on GitHub Pages
-1. Create a GitHub account and a new **public** repository, e.g. `lakshu-apology`.
-2. Click **uploading an existing file** and upload everything inside this folder (`index.html`, `style.css`, `script.js`, `README.md`, and the `photos` folder). Commit.
-3. Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-4. Wait a minute or two. Your link will be `https://YOUR-USERNAME.github.io/lakshu-apology/`. Send it to him ♡
-
-Note: GitHub Pages sites on a free account are public to anyone with the link, so use photos you're comfortable with.
+## Photos
+`memory1.jpg` ... `memory6.jpg` can sit in the main folder (as now) or in a `photos/` folder; the site checks both. Delete a photo to hide its Polaroid. Captions: `MEMORIES` list at the top of `script.js`.
