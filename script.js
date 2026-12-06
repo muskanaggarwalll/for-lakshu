@@ -255,6 +255,6 @@
   $$('[data-answer]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.answer === 'time') return go('s8');
     answer.textContent = 'YAY! A fresh little beginning. I love you, Lakshu. ♡';
-    burst(b, 28); setTimeout(() => burst(answer, 20), 350); $('#yesNext').hidden = false;
+    burst(b, 28); setTimeout(() => burst(answer, 20), 350);
   }));
 })();
