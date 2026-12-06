@@ -176,10 +176,16 @@
       <p class="lead">No pressure. I just wanted you to know how much this means to me.</p>
       <div class="choices">
         <button class="btn" data-answer="yes">Yes, my Mushy ♡</button>
-        <button class="btn ghost" data-answer="time">I need a little time</button>
+        <div class="choice-b">
+          <button class="btn ghost" id="timeBtn" data-answer="time">I need a little time</button>
+          <div class="hint" id="otherHint" hidden aria-hidden="true">
+            <svg viewBox="0 0 40 52"><path d="M20 50C20 34 20 22 20 8M8 20L20 6l12 14" fill="none" stroke="#6E2A3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="sticker">psst, peek here too ♡</span>
+          </div>
+        </div>
       </div>
       <p class="answer" id="answer" role="status" aria-live="polite"></p>
-      
+      <button class="btn" id="yesNext" data-next="s12" hidden>There's more for you ♡</button>
       <p class="hand sign-off">With all my love,<br>Mushy ♡</p>
     </div>
   </section>

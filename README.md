@@ -27,3 +27,6 @@ The banner text ("Mushy ♡ Lakshu") is in index.html (id="banner").
 
 ## "Yes, my Mushy" now continues
 Clicking "Yes, my Mushy ♡" shows the YAY line and a button "There's more for you ♡", which leads to the celebration screen and then the same ending as the other path (surprise, gift tree, hug scene, 2027 list).
+
+## Hint for the other answer
+After "Yes, my Mushy ♡" is clicked, a "psst, peek here too ♡" sticker with an arrow and a soft pulse points at "I need a little time", so he can also see that path.

@@ -288,3 +288,15 @@ main{overflow-x:clip}
 .ringbox.opened .ring{transform:translateY(-30px)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .ring-wrap,.banner{animation:fadeIn .7s ease both}
+
+/* hint to peek at the other answer */
+.choices{align-items:flex-start}
+.choice-b{display:flex;flex-direction:column;align-items:center}
+.hint{display:flex;flex-direction:column;align-items:center;margin-top:.7rem;animation:fadeIn .6s ease both}
+.hint[hidden]{display:none}
+.hint svg{width:26px;height:36px;animation:nudge 1.4s ease-in-out infinite}
+.hint .sticker{position:static;transform:rotate(-3deg);font-size:1.3rem;background:var(--peach)}
+.btn.nudge{animation:ringpulse 1.8s ease-out infinite}
+@keyframes ringpulse{0%{box-shadow:3px 4px 0 var(--rose),0 0 0 0 rgba(184,72,94,.55)}100%{box-shadow:3px 4px 0 var(--rose),0 0 0 16px rgba(184,72,94,0)}}
+@media (prefers-reduced-motion:reduce){.btn.nudge,.hint svg{animation:none}}
+@media (max-width:420px){.teddy-wrap .sticker{left:60%;font-size:1.1rem}}
