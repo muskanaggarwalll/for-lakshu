@@ -177,3 +177,8 @@ main{overflow-x:clip}
 @media (max-width:420px){.paper::before{left:-8px}.paper::after{right:-8px}.polaroid::before,.video-card::before{left:-10px}.polaroid::after,.video-card::after{right:-10px}.gift-stage .sticker{right:-30px}.teddy-wrap .sticker{left:70%}}
 
 .polaroid.is-video{cursor:default}.polaroid.is-video video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--blush)}
+
+.gallery #gallery,.gallery #videos{display:contents}
+.gallery{align-items:flex-start}
+.gallery .polaroid,.gallery .video-card{width:min(290px,82vw)}
+.gallery .video-card video{aspect-ratio:1;object-fit:cover;max-height:none}

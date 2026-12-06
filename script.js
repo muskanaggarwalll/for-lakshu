@@ -7,12 +7,7 @@
   /* ---- Photo config: edit captions/alt text here. Remove a line to hide a photo. ----
      Each photo is looked for in photos/ first, then in the main folder. */
   const MEMORIES = [
-    { file: 'memory1.jpg', caption: 'One of my favourite memories.', alt: 'Mushy and Lakshu together' },
-    { file: 'memory2.jpg', caption: 'A moment I wish I could relive.', alt: 'A treasured moment together' },
-    { file: 'memory3.jpg', caption: 'Just us being us.', alt: 'Mushy and Lakshu being themselves' },
-    { file: 'memory4.jpg', caption: 'A little memory, a lot of happiness.', alt: 'A happy memory together' },
-    { file: 'memory5.jpg', caption: 'My favourite kind of chaos.', alt: 'A chaotic, fun moment together' },
-    { file: 'memory6.jpg', caption: 'A moment worth keeping forever.', alt: 'A moment worth keeping' }
+    { file: 'memory1.jpg', caption: 'One of my favourite memories.', alt: 'Mushy and Lakshu together' }
   ];
 
   /* ---- Background: a few still flowers/sparkles + a capped trickle of hearts ---- */
